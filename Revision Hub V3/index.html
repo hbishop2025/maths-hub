@@ -3,144 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Teacher-selected mathematics revision, practice and textbooks for SJWMS students.">
-  <meta name="theme-color" content="#071719">
+  <meta name="description" content="A simpler way to reach SJWMS Maths textbooks, worksheets and tools.">
+  <meta name="theme-color" content="#f5f7f8">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/official/official-site.css">
-  <link rel="stylesheet" href="assets/official/sleek-home-prototype.css">
-  <title>SJWMS Maths | Revision and textbooks</title>
+  <link rel="stylesheet" href="assets/official/simple-home.css">
+  <title>SJWMS Maths</title>
 </head>
-<body class="sleek-home-prototype" data-root="." data-section="home">
-  <div id="site-header"></div>
+<body class="simple-home" data-root="." data-section="home" data-theme-control="false">
+  <a class="simple-skip" href="#main-content">Skip to content</a>
   <main id="main-content">
-    <section class="entry-scroll" aria-labelledby="entry-title">
-      <div class="entry-sticky">
-        <div class="entry-panel">
-          <div class="entry-panel__glow entry-panel__glow--one" aria-hidden="true"></div>
-          <div class="entry-panel__glow entry-panel__glow--two" aria-hidden="true"></div>
-          <div class="entry-inner">
-            <header class="entry-heading">
-              <img src="assets/favicon.svg" alt="" width="74" height="74">
-              <h1 id="entry-title"><span>SJWMS</span><strong>MATHS</strong></h1>
-              <span>Choose your pathway to continue.</span>
-            </header>
-
-            <nav class="entry-pathways" aria-label="Choose your mathematics pathway">
-              <div class="entry-pathways__row">
-                <a class="entry-pathway entry-pathway--ks3" href="ks3_hub.html">
-                  <span>Years 7–9</span>
-                  <strong>KS3</strong>
-                  <small>Units, revision and assessments</small>
-                  <b aria-hidden="true">→</b>
-                </a>
-                <a class="entry-pathway entry-pathway--ks4" href="gcse_hub.html">
-                  <span>Years 10–11</span>
-                  <strong>KS4</strong>
-                  <small>GCSE topics and exam practice</small>
-                  <b aria-hidden="true">→</b>
-                </a>
-                <a class="entry-pathway entry-pathway--ks5" href="alevel_hub.html">
-                  <span>Years 12–13</span>
-                  <strong>KS5</strong>
-                  <small>A-level chapters and papers</small>
-                  <b aria-hidden="true">→</b>
-                </a>
-              </div>
-
-              <div class="entry-pathways__row entry-pathways__row--secondary">
-                <a class="entry-pathway entry-pathway--textbook" href="dashboard.html">
-                  <span>Years 7–9</span>
-                  <strong>KS3 Textbooks</strong>
-                  <small>Open the matching book by year and unit</small>
-                  <b aria-hidden="true">→</b>
-                </a>
-                <a class="entry-pathway entry-pathway--activehub" href="https://activehub.pearson.com/" target="_blank" rel="noopener">
-                  <span>KS4 and KS5</span>
-                  <strong>ActiveHub</strong>
-                  <small>Open GCSE and A-level digital textbooks</small>
-                  <b aria-hidden="true">↗</b>
-                </a>
-                <a class="entry-pathway entry-pathway--ai" href="ai_usage.html">
-                  <span>Study guidance</span>
-                  <strong>AI Usage</strong>
-                  <small>Use AI safely without copying answers</small>
-                  <b aria-hidden="true">→</b>
-                </a>
-              </div>
-            </nav>
-
-            <a class="entry-scroll-cue" href="#home-content"><span>Scroll to see more</span><i aria-hidden="true">↓</i></a>
-          </div>
-        </div>
+    <div class="simple-wrap">
+      <header class="simple-intro">
+        <img src="assets/favicon.svg" width="52" height="52" alt="">
+        <h1>SJWMS Maths</h1>
+      </header>
+      <div class="simple-layout">
+        <nav class="simple-choices" aria-label="Choose what you need">
+          <button type="button" class="simple-choice is-selected" data-simple-choice="textbooks" aria-controls="simple-panel" aria-pressed="true"><span class="simple-choice__symbol" aria-hidden="true">▤</span><span><strong>Textbooks</strong><small>Year 7, 8 and 9 chapters</small></span></button>
+          <button type="button" class="simple-choice" data-simple-choice="worksheets" aria-controls="simple-panel" aria-pressed="false"><span class="simple-choice__symbol" aria-hidden="true">✎</span><span><strong>Worksheets</strong><small>Questions made for your lessons</small></span></button>
+          <button type="button" class="simple-choice" data-simple-choice="ai" aria-controls="simple-panel" aria-pressed="false"><span class="simple-choice__symbol" aria-hidden="true">✦</span><span><strong>AI guidance</strong><small>Use AI to help you learn</small></span></button>
+          <button type="button" class="simple-choice" data-simple-choice="more" aria-controls="simple-panel" aria-pressed="false"><span class="simple-choice__symbol" aria-hidden="true">✣</span><span><strong>More</strong><small>Guides, challenges and labs</small></span></button>
+        </nav>
+        <section class="simple-stage" id="simple-panel" aria-live="polite" aria-label="Selected area">
+          <div class="simple-panel-content" id="simple-panel-content"></div>
+        </section>
       </div>
-    </section>
-
-    <div class="prototype-content" id="home-content">
-      <section class="home-ukmt-feature" aria-labelledby="home-ukmt-title">
-        <div class="future-container">
-          <a class="home-ukmt-card" href="ukmt.html">
-            <span class="home-ukmt-card__mark" aria-hidden="true">UKMT</span>
-            <span class="home-ukmt-card__copy">
-              <small>Problem solving at SJWMS</small>
-              <strong id="home-ukmt-title">UKMT Mathematical Challenges</strong>
-              <span>Explore unfamiliar problems, confirmed dates and ways to prepare.</span>
-            </span>
-            <span class="home-ukmt-card__date">
-              <small>Next main challenge</small>
-              <strong><time datetime="2026-10-07">7 October 2026</time></strong>
-              <span>Senior Mathematical Challenge</span>
-            </span>
-            <span class="home-ukmt-card__action">Explore UKMT <b aria-hidden="true">→</b></span>
-          </a>
-        </div>
-      </section>
-
-      <section class="future-section prototype-tools" id="tools" aria-labelledby="home-tools-title">
-        <div class="future-container">
-          <header class="future-heading">
-            <div><p class="section-label"><span aria-hidden="true"></span>Useful pages</p><h2 id="home-tools-title">Tools for your maths work</h2></div>
-            <p>Homework help, assessment preparation and guidance are all kept together.</p>
-          </header>
-          <div class="tools-workspace">
-            <a href="farsight.html"><span class="tool-symbol" aria-hidden="true">ƒ</span><span><strong>Farsight</strong><small>Student-created graphing and maths workspace</small></span><b aria-hidden="true">→</b></a>
-            <a href="sparx.html"><span class="tool-symbol" aria-hidden="true">√</span><span><strong>SPARX support</strong><small>Sign-in, bookwork and homework help</small></span><b aria-hidden="true">→</b></a>
-            <a href="ks3_eoy.html"><span class="tool-symbol" aria-hidden="true">✓</span><span><strong>KS3 assessments</strong><small>Revision lists and practice resources</small></span><b aria-hidden="true">→</b></a>
-            <a href="ai_usage.html"><span class="tool-symbol" aria-hidden="true">✦</span><span><strong>AI guidance</strong><small>Use AI without sharing data or copying answers</small></span><b aria-hidden="true">→</b></a>
-            <a href="policy.html"><span class="tool-symbol" aria-hidden="true">i</span><span><strong>Privacy and access</strong><small>What this website stores and how links work</small></span><b aria-hidden="true">→</b></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="future-section journey-section" aria-labelledby="home-steps-title">
-        <div class="future-container journey-panel">
-          <div class="journey-panel__intro"><p class="section-label section-label--light"><span aria-hidden="true"></span>Not sure where to start?</p><h2 id="home-steps-title">Find the lesson you are revising.</h2></div>
-          <ol class="journey-list">
-            <li><span>01</span><div><strong>Choose your key stage</strong><small>Start with KS3, KS4 or KS5.</small></div></li>
-            <li><span>02</span><div><strong>Open the unit</strong><small>Find the topic being taught in class.</small></div></li>
-            <li><span>03</span><div><strong>Choose a resource</strong><small>Use a worksheet, video, textbook or SPARX code.</small></div></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="future-section labs-section" aria-labelledby="home-labs-title">
-        <div class="future-container labs-panel">
-          <div class="labs-panel__shape" aria-hidden="true"><span class="brand-shape brand-shape--brackets"></span><i></i><b>+</b></div>
-          <div class="labs-panel__copy">
-            <p class="section-label section-label--light"><span aria-hidden="true"></span>Maths Labs</p>
-            <h2 id="home-labs-title">Try maths somewhere unexpected.</h2>
-            <p>Step into themed lessons such as Bishop Shakes, or choose a quick maths game.</p>
-            <a class="future-button future-button--yellow" href="maths_labs.html">Explore Maths Labs <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
     </div>
   </main>
-  <div id="site-footer"></div>
-  <script src="assets/site-shell.js" defer></script>
-  <script src="assets/sleek-home-prototype.js" defer></script>
+  <noscript><p class="simple-noscript">Enable JavaScript to browse KS3 textbooks, worksheets and guidance on this page. You can still <a href="farsight.html">open Farsight</a>.</p></noscript>
+  <script src="assets/simple-home.js" defer></script>
 </body>
 </html>
