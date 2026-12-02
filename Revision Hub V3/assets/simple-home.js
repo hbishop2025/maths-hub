@@ -44,7 +44,7 @@
     ]
   };
 
-  const state = { area: "textbooks", year: 7, worksheetYear: "all", query: "", moreSection: "sparx", labsOpen: false, labsPrinted: false };
+  const state = { area: "textbooks", year: 7, worksheetYear: "y7", worksheetUnit: null, query: "", moreSection: "sparx", labsOpen: false, labsPrinted: false };
   let worksheets = [];
   let worksheetLoadState = "idle";
   let worksheetLoadPromise;
@@ -133,6 +133,24 @@
     grid.replaceChildren(...books[state.year].map(([title, id], index) => resultLink(title, `https://drive.google.com/file/d/${id}/view`, `Year ${state.year} · Unit ${index + 1}`, String(index + 1).padStart(2, "0"))));
   }
 
+  function worksheetTitleParts(title) {
+    const role = /(?:\s*\((?:questions?|worksheets?|answers?|solutions?)\)|\s*\|\s*(?:questions?|worksheets?|answers?|solutions?))\s*$/i;
+    const answer = /(?:answers?|solutions?)\)?\s*$/i.test(title);
+    return { base: title.replace(role, "").trim(), answer };
+  }
+
+  function worksheetTasks(items) {
+    const tasks = [];
+    items.forEach((item) => {
+      const { base, answer } = worksheetTitleParts(item.title);
+      const slot = answer ? "solution" : "question";
+      let task = tasks.find((entry) => entry.base.toLowerCase() === base.toLowerCase() && !entry[slot]);
+      if (!task) { task = { base }; tasks.push(task); }
+      task[slot] = item;
+    });
+    return tasks;
+  }
+
   function worksheetList() {
     const grid = panel.querySelector(".simple-result-grid");
     if (!grid) return;
@@ -155,50 +173,92 @@
       ...group,
       items: !query || `${group.title} year ${group.year.slice(1)} unit ${group.unitNumber || ""}`.toLowerCase().includes(query)
         ? group.items
-        : group.items.filter((item) => `${item.title} ${item.description || ""}`.toLowerCase().includes(query))
+        : group.items.filter((item, _index, all) => all.some((other) =>
+          worksheetTitleParts(other.title).base.toLowerCase() === worksheetTitleParts(item.title).base.toLowerCase() &&
+          `${other.title} ${other.description || ""}`.toLowerCase().includes(query)))
     })).filter((group) => group.items.length).sort((a, b) =>
       Number(a.year.slice(1)) - Number(b.year.slice(1)) ||
       (a.unitNumber ? 0 : 1) - (b.unitNumber ? 0 : 1) ||
       (a.unitNumber || 0) - (b.unitNumber || 0) ||
       a.title.localeCompare(b.title)
     );
-    grid.replaceChildren(...matching.map((group) => {
-      if (group.items.length === 1) {
-        const item = group.items[0];
-        const detail = group.unitNumber
-          ? `Year ${item.year.slice(1)} · Unit ${String(group.unitNumber).padStart(2, "0")} · ${group.title}`
-          : `Year ${item.year.slice(1)} · Opens in a new tab`;
-        return resultLink(item.title, item.url, detail, "✎");
-      }
-      const disclosure = document.createElement("details");
-      disclosure.className = "simple-worksheet-group";
-      const summary = document.createElement("summary");
-      const stack = document.createElement("span");
-      stack.className = "simple-paper-stack";
-      stack.setAttribute("aria-hidden", "true");
-      const copy = document.createElement("span");
-      const heading = document.createElement("strong");
-      heading.textContent = group.title;
-      const sub = document.createElement("small");
-      sub.textContent = `Year ${group.year.slice(1)}${group.unitNumber ? ` · Unit ${String(group.unitNumber).padStart(2, "0")}` : ""} · ${group.items.length} documents`;
-      copy.append(heading, sub);
-      const expand = document.createElement("span");
-      expand.className = "simple-group-toggle";
-      expand.setAttribute("aria-hidden", "true");
-      expand.textContent = "+";
-      summary.append(stack, copy, expand);
-      const contents = document.createElement("div");
-      contents.className = "simple-group-documents";
-      group.items.forEach((item) => {
-        const label = group.unitNumber ? item.title : item.title.includes("|")
-          ? item.title.split("|").slice(1).join("|").trim()
-          : item.title.replace(/ mixed revision$/i, " practice");
-        contents.append(resultLink(label, item.url, "Open document in a new tab", "↗"));
+    const year = Number(state.worksheetYear.slice(1));
+    const assessmentGroups = matching.filter((group) => !group.unitNumber);
+    const unitGroups = books[year].map(([title], index) => ({
+      title, year: state.worksheetYear, unitNumber: index + 1,
+      items: matching.find((group) => group.unitNumber === index + 1)?.items || []
+    })).filter((group) => !query || `${group.title} unit ${group.unitNumber}`.toLowerCase().includes(query) || group.items.length);
+    const selected = state.worksheetUnit === "assessment"
+      ? { title: "Assessment revision", items: assessmentGroups.flatMap((group) => group.items), assessment: true }
+      : unitGroups.find((group) => group.unitNumber === state.worksheetUnit);
+    const searchInput = panel.querySelector(".simple-search");
+    if (searchInput) searchInput.hidden = Boolean(selected);
+    grid.classList.toggle("simple-worksheet-documents", Boolean(selected));
+    if (selected) {
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "simple-worksheet-back";
+      back.textContent = "All units";
+      back.addEventListener("click", () => { state.worksheetUnit = null; transitionPanel(worksheetList); });
+      const heading = document.createElement("div");
+      heading.className = "simple-worksheet-heading";
+      heading.innerHTML = `<span>${selected.assessment ? "ASSESSMENT REVISION" : `UNIT ${String(selected.unitNumber).padStart(2, "0")}`}</span><h3></h3><p></p>`;
+      heading.querySelector("h3").textContent = selected.title;
+      const tasks = worksheetTasks(selected.items);
+      heading.querySelector("p").textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+      const cards = tasks.map((task) => {
+        const card = document.createElement("article");
+        card.className = "simple-worksheet-task";
+        const title = document.createElement("strong");
+        title.textContent = task.base;
+        card.append(title);
+        if (task.question) {
+          const link = document.createElement("a");
+          link.href = task.question.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = task.solution ? "Open questions" : "Open document";
+          card.append(link);
+        }
+        if (task.solution) {
+          const link = document.createElement("a");
+          link.href = task.solution.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "simple-worksheet-task__solution";
+          link.textContent = "Check solutions";
+          card.append(link);
+        }
+        return card;
       });
-      disclosure.append(summary, contents);
-      return disclosure;
-    }));
-    if (!matching.length) {
+      grid.replaceChildren(back, heading, ...cards);
+      if (!cards.length) { const empty = document.createElement("p"); empty.textContent = "No worksheets for this unit yet."; grid.append(empty); }
+    } else {
+      const cards = unitGroups.map((group) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "simple-worksheet-unit";
+        button.innerHTML = `<span class="simple-worksheet-unit__number"></span><span class="simple-worksheet-unit__copy"><strong></strong><small></small></span><span class="simple-worksheet-unit__chevron" aria-hidden="true">›</span>`;
+        button.querySelector(".simple-worksheet-unit__number").textContent = String(group.unitNumber).padStart(2, "0");
+        button.querySelector("strong").textContent = group.title;
+        const count = worksheetTasks(group.items).length;
+        button.querySelector("small").textContent = count ? `${count} ${count === 1 ? "task" : "tasks"}` : "No worksheets yet";
+        button.addEventListener("click", () => { state.worksheetUnit = group.unitNumber; state.query = ""; panel.querySelector(".simple-search").value = ""; transitionPanel(worksheetList); });
+        return button;
+      });
+      if (assessmentGroups.length) {
+        const assessment = document.createElement("button");
+        assessment.type = "button";
+        assessment.className = "simple-worksheet-unit simple-worksheet-unit--assessment";
+        assessment.innerHTML = `<span class="simple-worksheet-unit__number" aria-hidden="true">✎</span><span class="simple-worksheet-unit__copy"><strong>Assessment revision</strong><small></small></span><span class="simple-worksheet-unit__chevron" aria-hidden="true">›</span>`;
+        const count = worksheetTasks(assessmentGroups.flatMap((group) => group.items)).length;
+        assessment.querySelector("small").textContent = `${count} ${count === 1 ? "task" : "tasks"}`;
+        assessment.addEventListener("click", () => { state.worksheetUnit = "assessment"; state.query = ""; panel.querySelector(".simple-search").value = ""; transitionPanel(worksheetList); });
+        cards.push(assessment);
+      }
+      grid.replaceChildren(...cards);
+    }
+    if (!selected && !grid.children.length) {
       const message = document.createElement("p");
       message.textContent = worksheetLoadState === "loading" || worksheetLoadState === "idle"
         ? "Loading unit worksheets…"
@@ -213,19 +273,18 @@
   }
 
   function renderWorksheets() {
-    panel.innerHTML = '<span class="simple-kicker">Practice worksheets</span><h2>Find questions to try.</h2><p>Browse worksheets from the Year 7, 8 and 9 units, plus assessment revision sheets. Open a set to see its documents.</p><div class="simple-filter-row" role="group" aria-label="Worksheet year"></div><input class="simple-search" type="search" placeholder="Search worksheets or units" aria-label="Search worksheets or units"><div class="simple-result-grid" aria-label="Available worksheets" style="margin-top:1rem"></div><p class="simple-worksheet-notice" hidden></p>';
+    panel.innerHTML = '<span class="simple-kicker">Practice worksheets</span><h2>Find questions to try.</h2><p>Choose your year, then open a unit to find its worksheets.</p><div class="simple-filter-row" role="group" aria-label="Worksheet year"></div><input class="simple-search" type="search" placeholder="Search units or worksheets" aria-label="Search units or worksheets"><div class="simple-result-grid simple-worksheet-grid" aria-label="Available worksheets" style="margin-top:1rem"></div><p class="simple-worksheet-notice" hidden></p>';
     const filters = panel.querySelector(".simple-filter-row");
-    [["all", "All years"], ["y7", "Year 7"], ["y8", "Year 8"], ["y9", "Year 9"]].forEach(([value, label]) => {
+    [["y7", "Year 7"], ["y8", "Year 8"], ["y9", "Year 9"]].forEach(([value, label]) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "simple-filter";
       button.textContent = label;
       button.setAttribute("aria-pressed", String(state.worksheetYear === value));
-      button.addEventListener("click", () => { state.worksheetYear = value; transitionPanel(renderWorksheets); });
+      button.addEventListener("click", () => { state.worksheetYear = value; state.worksheetUnit = null; state.query = ""; transitionPanel(renderWorksheets); });
       filters.append(button);
     });
     const search = panel.querySelector(".simple-search");
-    panel.querySelector(".simple-result-grid").classList.add("simple-worksheet-grid");
     search.value = state.query;
     search.addEventListener("input", () => { state.query = search.value; transitionPanel(worksheetList, false); });
     worksheetList();

@@ -216,7 +216,21 @@
 .simple-labs-game>span:last-child{align-self:end;color:var(--simple-lime);font-size:.74rem;font-weight:700}
 
 /* Related worksheets unfold within the right-hand panel. */
-.simple-worksheet-grid{max-height:17.5rem}
+.simple-worksheet-grid{max-height:none;overflow:visible;gap:.55rem}
+.simple-worksheet-unit{display:flex;align-items:center;gap:.75rem;min-width:0;min-height:4.2rem;border:1px solid #d4dde4;border-radius:.76rem;background:#f8fafb;padding:.65rem .75rem;text-align:left;color:var(--simple-ink);font:inherit;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .2s ease}
+.simple-worksheet-unit:hover,.simple-worksheet-unit:focus-visible{border-color:var(--simple-blue);background:#edf5f8;transform:translateY(-2px)}
+.simple-worksheet-unit__number{display:grid;flex:none;place-items:center;width:2.3rem;height:2.3rem;border-radius:.55rem;background:var(--simple-cloud);color:var(--simple-blue);font-size:.82rem;font-weight:900}
+.simple-worksheet-unit__copy{min-width:0;flex:1}.simple-worksheet-unit__copy strong,.simple-worksheet-unit__copy small{display:block}.simple-worksheet-unit__copy strong{font-size:.85rem;line-height:1.2}.simple-worksheet-unit__copy small{margin-top:.15rem;color:var(--simple-muted);font-size:.72rem}
+.simple-worksheet-unit__chevron{color:var(--simple-blue);font-size:1.45rem;line-height:1}.simple-worksheet-unit--assessment{grid-column:1/-1;background:#f1f6f8}
+.simple-worksheet-documents{align-items:start}.simple-worksheet-back{grid-column:1/-1;justify-self:start;border:0;background:none;padding:.2rem 0;color:var(--simple-blue);font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}.simple-worksheet-back::before{content:"← ";font-size:1rem}.simple-worksheet-back:hover{text-decoration:underline}
+.simple-worksheet-heading{grid-column:1/-1;border-bottom:1px solid var(--simple-line);padding:.1rem 0 .75rem}.simple-worksheet-heading span{color:var(--simple-blue);font-size:.72rem;font-weight:900;letter-spacing:.1em}.simple-worksheet-heading h3{margin:.2rem 0;font-size:1.2rem}.simple-worksheet-heading p{margin:0;color:var(--simple-muted);font-size:.8rem}
+.simple-worksheet-task{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;border:1px solid #d4dde4;border-radius:.76rem;background:#f8fafb;padding:.8rem}
+.simple-worksheet-task strong{flex-basis:100%;color:var(--simple-ink);font-size:.88rem;line-height:1.3}
+.simple-worksheet-task a{display:inline-flex;align-items:center;justify-content:center;min-height:2.3rem;border:1px solid var(--simple-blue);border-radius:.55rem;background:var(--simple-blue);padding:.4rem .65rem;color:#fff!important;font-size:.78rem;font-weight:800;text-decoration:none}
+.simple-worksheet-task a:hover,.simple-worksheet-task a:focus-visible{background:#003a5d}
+.simple-worksheet-task .simple-worksheet-task__solution{border-color:#a6b7c5;background:#fff;color:var(--simple-blue)!important}
+.simple-worksheet-task .simple-worksheet-task__solution:hover,.simple-worksheet-task .simple-worksheet-task__solution:focus-visible{border-color:var(--simple-blue);background:#eaf3f7}
+.simple-search[hidden]{display:none}
 .simple-worksheet-group{min-width:0;align-self:start;border:1px solid #d4dde4;border-radius:.76rem;background:rgba(248,250,251,.9);transition:border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
 .simple-worksheet-group:hover,.simple-worksheet-group[open]{border-color:var(--simple-blue);background:#fff;box-shadow:0 9px 22px rgba(2,81,128,.1)}
 .simple-worksheet-group[open]{grid-column:1/-1}
@@ -248,4 +262,5 @@
 
 @media(max-width:760px){.simple-wrap{width:min(100% - 1.5rem,620px);padding-top:1.1rem}.simple-intro{margin-bottom:1rem}.simple-layout{grid-template-columns:1fr}.simple-choices{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:.55rem}.simple-choice{min-height:4.5rem;padding:.65rem}.simple-stage{min-height:21rem}.simple-result-grid{max-height:18rem}.simple-textbook-grid{max-height:none}.simple-worksheet-grid{max-height:22rem}.simple-info-grid,.simple-approved-grid,.simple-ukmt-ideas,.simple-ukmt-levels,.simple-ukmt-resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.simple-intro img{width:42px;height:42px}.simple-intro h1{font-size:2rem}.simple-choice{min-height:4rem}.simple-choice__symbol{width:2.1rem;height:2.1rem}.simple-choice small{display:none}.simple-panel-content{padding:1rem}.simple-result-grid,.simple-group-documents,.simple-info-grid,.simple-approved-grid,.simple-ukmt-ideas,.simple-ukmt-levels,.simple-ukmt-resources{grid-template-columns:1fr}.simple-labs-featured,.simple-labs-game-grid{grid-template-columns:1fr}.simple-labs-feature:first-child{grid-column:auto}.simple-labs-feature{min-height:12rem}.simple-farsight-frame{height:36rem}.simple-ukmt-partners{font-size:.72rem}}
+@media(max-width:760px){.simple-worksheet-grid{max-height:none}}
 @media(prefers-reduced-motion:reduce){.simple-stage,.simple-choice,.simple-choice__symbol,.simple-result,.simple-result__number,.simple-filter,.simple-action,.simple-worksheet-group,.simple-paper-stack,.simple-paper-stack::before,.simple-paper-stack::after,.simple-group-toggle,.simple-labs-enter,.simple-labs-enter::before,.simple-labs-receipt__paper{transition:none}.simple-panel-content.is-switching>*,.simple-panel-content.is-switching .simple-result__number,.simple-panel-content.is-switching .simple-paper-stack,.simple-panel-content.is-switching .simple-info-icon,.simple-group-documents,.simple-labs-pulse{animation:none}.simple-labs-pulse{stroke-dasharray:none;opacity:.6}}
