@@ -44,7 +44,7 @@
     ]
   };
 
-  const state = { area: "textbooks", year: 7, worksheetYear: "y7", worksheetUnit: null, query: "", moreSection: "sparx", labsOpen: false, labsPrinted: false };
+  const state = { area: "textbooks", year: 7, worksheetYear: "y7", worksheetUnit: null, query: "", moreSection: "sparx" };
   let worksheets = [];
   let worksheetLoadState = "idle";
   let worksheetLoadPromise;
@@ -352,29 +352,17 @@
     return `<div class="simple-ukmt"><div class="simple-ukmt-hero"><span class="simple-kicker">Problem solving at SJWMS</span><div class="simple-ukmt-partners"><span>SJWMS Maths</span><b aria-hidden="true">×</b><span>UKMT</span></div><h2>Think beyond the textbook.</h2><p>These challenges are about noticing patterns, testing ideas and finding a route through an unfamiliar problem. You are not expected to finish everything.</p></div><section class="simple-ukmt-section" aria-labelledby="simple-ukmt-why"><h3 id="simple-ukmt-why">The question looks unfamiliar. That is the point.</h3><div class="simple-ukmt-ideas"><article><span class="simple-info-icon" aria-hidden="true">?</span><strong>Notice</strong><p>Spot what matters and ignore the details that do not help.</p></article><article><span class="simple-info-icon" aria-hidden="true">↗</span><strong>Explore</strong><p>Draw, list, simplify or work backwards when your first idea stalls.</p></article><article><span class="simple-info-icon" aria-hidden="true">∴</span><strong>Reason</strong><p>Check that your answer fits the conditions and explain why.</p></article></div><p class="simple-ukmt-stat"><strong>700,000+</strong> young people take part in UKMT competitions each year.</p></section><section class="simple-ukmt-section" aria-labelledby="simple-ukmt-levels"><h3 id="simple-ukmt-levels">Find your challenge</h3><div class="simple-ukmt-levels"><a href="https://ukmt.org.uk/junior-challenges/junior-mathematical-challenge" target="_blank" rel="noopener noreferrer"><b>J</b><strong>Junior</strong><small>Year 8 and below · 25 questions · 60 minutes</small></a><a href="https://ukmt.org.uk/intermediate-challenges/intermediate-mathematical-challenge" target="_blank" rel="noopener noreferrer"><b>I</b><strong>Intermediate</strong><small>Year 11 and below · 25 questions · 60 minutes</small></a><a href="https://ukmt.org.uk/senior-challenges/senior-mathematical-challenge" target="_blank" rel="noopener noreferrer"><b>S</b><strong>Senior</strong><small>Year 13 and below · 90 minutes</small></a></div></section><section class="simple-ukmt-section simple-ukmt-section--dates" aria-labelledby="simple-ukmt-dates"><span class="simple-kicker">Confirmed dates · 2026–27</span><h3 id="simple-ukmt-dates">Dates to know</h3><p>School organises entries. Speak to your maths teacher if you would like to take part.</p><ol class="simple-ukmt-dates"><li><time datetime="2026-10-07"><strong>07</strong><small>OCT 2026</small></time><div><strong>Senior Mathematical Challenge</strong><small>Years 12 and 13</small></div></li><li><time datetime="2027-01-27"><strong>27</strong><small>JAN 2027</small></time><div><strong>Intermediate Mathematical Challenge</strong><small>Years 9, 10 and 11</small></div></li><li><time datetime="2027-05-05"><strong>05</strong><small>MAY 2027</small></time><div><strong>Junior Mathematical Challenge</strong><small>Years 7 and 8</small></div></li></ol><p class="simple-ukmt-followons">Follow-on rounds: Intermediate Kangaroos and Olympiads on 18 March 2027; Junior rounds on 15 June 2027.</p><a href="https://ukmt.org.uk/competition-calendar" target="_blank" rel="noopener noreferrer">View the full UKMT calendar ↗</a></section><section class="simple-ukmt-section" aria-labelledby="simple-ukmt-practice"><h3 id="simple-ukmt-practice">Get used to being stuck.</h3><p>Try a problem, pause, then compare another approach. One carefully understood problem is worth more than ten guesses.</p><div class="simple-ukmt-resources"><a href="https://ukmt.org.uk/competition-papers" target="_blank" rel="noopener noreferrer"><span class="simple-info-icon" aria-hidden="true">▤</span><span><strong>UKMT past papers</strong><small>Official papers and solutions</small></span><b aria-hidden="true">↗</b></a><a href="https://www.drfrost.org/" target="_blank" rel="noopener noreferrer"><span class="simple-info-icon" aria-hidden="true">√</span><span><strong>Dr Frost Maths</strong><small>Interactive UKMT practice</small></span><b aria-hidden="true">↗</b></a><a href="https://ukmt.org.uk/puzzles" target="_blank" rel="noopener noreferrer"><span class="simple-info-icon" aria-hidden="true">◇</span><span><strong>UKMT puzzles</strong><small>Short problem-solving challenges</small></span><b aria-hidden="true">↗</b></a></div></section></div>`;
   }
 
-  function renderLabs() {
-    if (state.labsOpen) {
-      const games = [
-        ["Indices Quickfire", "Number · Algebra", "games/year9_indices_quiz.html", "xⁿ"],
-        ["IsoBuilder 3D", "Geometry", "games/Cube_Manipulation.html", "◇"],
-        ["Bounds Builder", "Number", "games/bounds_quiz.html", "±"],
-        ["Elimination Agent", "Algebra", "games/elimination_agent.html", "×"],
-        ["Surd Conquest", "Number · Algebra", "games/learn_surds.html", "√"],
-        ["Surd-O", "Number · Algebra", "games/surd-o.html", "√O"],
-        ["Trig Commander", "Geometry", "games/trig_identify.html", "△"]
-      ];
-      return `<div class="simple-labs-store"><div class="simple-labs-store__head"><button type="button" class="simple-labs-back" data-labs-back>Back to entrance</button><span class="simple-labs-store__eyebrow">SJWMS Maths · Maths Labs</span><h2>Pick a lab.</h2><p>Explore a themed lesson or try a quick maths game.</p></div><div class="simple-labs-featured"><a class="simple-labs-feature simple-labs-feature--shakes" href="bishop_shakes.html"><span class="simple-labs-shakes-art" aria-hidden="true"><img src="bishop_shakes/shakes_hero.svg" alt=""></span><span class="simple-labs-feature__body"><small>Ratio and ingredients</small><strong>Bishop Shakes</strong><span>Mix a drink and put your maths to work.</span><b>Explore the lab</b></span></a><div class="simple-labs-feature simple-labs-feature--botanics is-locked" aria-label="Bishop Botanics is teacher-led and locked"><img src="assets/bishop-botanics/monstera.webp" alt="Monstera leaves" loading="lazy"><span class="simple-labs-feature__body"><small>Percentage change</small><strong>Bishop Botanics</strong><span>Shop plants, work out discounts and check the final price.</span><b>Ask your teacher</b></span></div><div class="simple-labs-feature simple-labs-feature--airways" aria-label="Bishop Airways is teacher-led and locked"><img src="assets/Airways-hero.jpg" alt="Aircraft" loading="lazy"><span class="simple-labs-feature__body"><small>Teacher-led · Locked</small><strong>Bishop Airways</strong><span>A flight-planning lab for a specific lesson.</span><b>Ask your teacher</b></span></div></div><div class="simple-labs-games"><h3>Pick up and play</h3><p>Short challenges to practise one skill at a time.</p><div class="simple-labs-game-grid">${games.map(([name, topic, href, symbol]) => `<a href="${href}" class="simple-labs-game"><span class="simple-labs-game__symbol" aria-hidden="true">${symbol}</span><small>${topic}</small><strong>${name}</strong><span>Play game</span></a>`).join("")}</div></div></div>`;
-    }
-    return `<div class="simple-labs-page simple-labs-printer-scene"><div class="simple-labs-printer-intro"><span class="simple-labs-kicker">A different kind of maths lesson</span><h2>Maths Labs</h2><p>Print your entry pass, then choose a themed lesson or a quick game.</p></div><div class="simple-labs-printer${state.labsPrinted ? " is-printed" : ""}" aria-label="Maths Labs entry-pass printer"><div class="simple-labs-printer__body"><div class="simple-labs-printer__brand"><span aria-hidden="true">✳</span> SJWMS MATHS <small>LABS ACCESS</small></div><div class="simple-labs-printer__screen"><strong>${state.labsPrinted ? "PASS READY" : "READY TO PRINT"}</strong><span>${state.labsPrinted ? "Collect your pass below" : "Your next maths challenge awaits"}</span></div><button type="button" class="simple-labs-print-button" data-labs-print>${state.labsPrinted ? "Print another pass" : "Print entry pass"}</button><div class="simple-labs-printer__slot" aria-hidden="true"></div></div><div class="simple-labs-receipt"><div class="simple-labs-receipt__paper"><span class="simple-labs-receipt__mark" aria-hidden="true">✳</span><small>SJWMS MATHS / ADMIT ONE</small><strong>MATHS LABS</strong><span class="simple-labs-receipt__rule"></span><span>THEMED LESSONS · GAMES · IDEAS</span><span class="simple-labs-receipt__code" aria-hidden="true">┃│┃┃││┃│┃┃│┃││┃</span><button type="button" data-labs-enter ${state.labsPrinted ? "" : "disabled"}>Open the store</button></div></div></div><p class="simple-labs-printer-note" aria-live="polite">${state.labsPrinted ? "Your pass is ready. Open the store below." : "Press print to reveal your pass."}</p></div>`;
+  function renderTools() {
+    return `<section class="simple-tools" aria-labelledby="simple-tools-title"><span class="simple-kicker">Interactive tool</span><h2 id="simple-tools-title">Tools</h2><p>Build a shape with cubes, then check its plan and side elevations.</p><a class="simple-tools-card" href="games/Cube_Manipulation.html"><span class="simple-tools-card__icon" aria-hidden="true">▧</span><span class="simple-tools-card__copy"><strong>IsoBuilder 3D</strong><small>Explore 3D shapes, plans and elevations</small></span><span class="simple-tools-card__arrow" aria-hidden="true">↗</span></a></section>`;
   }
 
   function renderMore() {
-    const feature = state.moreSection === "ukmt" || state.moreSection === "labs";
+    const feature = state.moreSection === "ukmt" || state.moreSection === "tools";
     const featureMarkup = feature
-      ? (state.moreSection === "ukmt" ? renderUkmt() : renderLabs())
+      ? (state.moreSection === "ukmt" ? renderUkmt() : renderTools())
       : "";
     const intro = feature ? "" : '<span class="simple-kicker">More help</span><h2>What do you need?</h2><p>Choose a quick guide or open Farsight here without leaving the page.</p>';
-    panel.innerHTML = `${intro}<div class="simple-more-tabs" role="group" aria-label="More topics"><button type="button" data-more-topic="sparx">SPARX</button><button type="button" data-more-topic="farsight">Farsight</button><button type="button" data-more-topic="privacy">Privacy</button><button type="button" data-more-topic="ukmt">UKMT</button><button type="button" data-more-topic="labs">Maths Labs</button></div><div class="simple-more-detail${feature ? " simple-more-detail--feature" : ""}">${featureMarkup}</div>`;
+    panel.innerHTML = `${intro}<div class="simple-more-tabs" role="group" aria-label="More topics"><button type="button" data-more-topic="sparx">SPARX</button><button type="button" data-more-topic="farsight">Farsight</button><button type="button" data-more-topic="privacy">Privacy</button><button type="button" data-more-topic="ukmt">UKMT</button><button type="button" data-more-topic="tools">Tools</button></div><div class="simple-more-detail${feature ? " simple-more-detail--feature" : ""}">${featureMarkup}</div>`;
     const detail = panel.querySelector(".simple-more-detail");
     const topics = {
       sparx: `<div class="simple-detail-heading"><span class="simple-info-icon" aria-hidden="true">√</span><div><h3>SPARX homework</h3><p>Choose SJWMS and sign in with the details given by school.</p></div></div><ol class="simple-step-list"><li><strong>Write the bookwork code.</strong> Keep it with your answer in your orange book.</li><li><strong>Show your working.</strong> Write each step and the final answer clearly.</li><li><strong>Finish the full task.</strong> Homework is normally Wednesday to Wednesday, unless your teacher says otherwise.</li></ol><p class="simple-inline-note">Try the question yourself before using AI. A solver can make SPARX set work that is too hard for you.</p><a class="simple-action" href="https://selectschool.sparx-learning.com/" target="_blank" rel="noopener noreferrer">Open SPARX ↗</a>`,
@@ -390,53 +378,18 @@
         transitionPanel(renderMore);
       });
     });
-    panel.querySelector("[data-labs-print]")?.addEventListener("click", () => {
-      state.labsPrinted = false;
-      const printer = panel.querySelector(".simple-labs-printer");
-      const printButton = panel.querySelector("[data-labs-print]");
-      const passButton = panel.querySelector("[data-labs-enter]");
-      printer.classList.remove("is-printed");
-      printer.classList.add("is-printing");
-      printButton.disabled = true;
-      panel.querySelector(".simple-labs-printer-note").textContent = "Printing your entry pass…";
-      window.setTimeout(() => {
-        if (!printer.isConnected) return;
-        state.labsPrinted = true;
-        printer.classList.remove("is-printing");
-        printer.classList.add("is-printed");
-        printer.querySelector(".simple-labs-printer__screen strong").textContent = "PASS READY";
-        printer.querySelector(".simple-labs-printer__screen span").textContent = "Collect your pass below";
-        printButton.textContent = "Print another pass";
-        printButton.disabled = false;
-        passButton.disabled = false;
-        panel.querySelector(".simple-labs-printer-note").textContent = "Your pass is ready. Open the store below.";
-      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1450);
-    });
-    panel.querySelector("[data-labs-enter]")?.addEventListener("click", () => {
-      state.labsOpen = true;
-      transitionPanel(renderMore);
-    });
-    panel.querySelector("[data-labs-back]")?.addEventListener("click", () => {
-      state.labsOpen = false;
-      transitionPanel(renderMore);
-    });
   }
 
   function select(area) {
-    const requestedArea = area;
-    if (area === "labs-store") {
-      state.labsOpen = true;
-      area = "labs";
-    }
-    if (["farsight", "ukmt", "labs", "sparx", "privacy"].includes(area)) {
-      state.moreSection = area;
+    if (["farsight", "ukmt", "labs", "labs-store", "tools", "sparx", "privacy"].includes(area)) {
+      state.moreSection = area === "labs" || area === "labs-store" ? "tools" : area;
       area = "more";
     }
     if (!["textbooks", "worksheets", "ai", "more"].includes(area)) return;
     state.area = area;
     updateButtons();
     transitionPanel(({ textbooks: renderTextbooks, worksheets: renderWorksheets, ai: renderAi, more: renderMore })[area]);
-    const nextHash = requestedArea === "labs-store" ? "labs-store" : area;
+    const nextHash = state.moreSection === "tools" && area === "more" ? "tools" : area;
     if (window.location.hash !== `#${nextHash}`) history.replaceState(null, "", `#${nextHash}`);
   }
 
